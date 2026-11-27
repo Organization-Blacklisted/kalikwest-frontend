@@ -1,0 +1,108 @@
+@use "@/styles/variables.scss" as *;
+@use "@/styles/breakpoints.scss" as *;
+@use "@/pages/CreativeWork/creativeWork.mixins" as *;
+
+// Figma: full-width dark gradient band, 100px padding top and bottom
+.section {
+  padding-block: clamp(60px, 5.2vw, 100px);
+  background: $cw-dark;
+}
+
+.header {
+  @include split-header;
+  margin-bottom: 60px;
+
+  @include below($tablet) {
+    margin-bottom: 36px;
+  }
+}
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 0 1 411px;
+  min-width: 0;
+
+  @include below($laptop) {
+    flex: none; // stacked: the 411px basis would otherwise become a height
+  }
+}
+
+.title {
+  @include section-title(#fff);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 0 1 459px;
+
+  @include below($laptop) {
+    flex: none;
+  }
+}
+
+.subtitle {
+  margin: 0;
+  color: #fff;
+  font-family: $primary-font;
+  font-size: 24px;
+  line-height: 32px;
+  text-transform: capitalize;
+}
+
+.description {
+  margin: 0;
+  color: #c6c2dc;
+  font-family: $tertiary-font;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.videos {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 1.67vw, 32px);
+  margin: 0 0 60px;
+  padding: 0;
+  list-style: none;
+
+  @include below($tablet) {
+    justify-content: flex-start;
+    margin-bottom: 36px;
+  }
+
+  @include swipe-row(70%);
+}
+
+// equal-width reels from tablet up (max 408px, as in the design)
+.item {
+  @media (min-width: $tablet) {
+    flex: 0 1 408px;
+    min-width: 0;
+  }
+}
+
+.footerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 24px;
+
+  @include below($tablet) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.footerText {
+  margin: 0;
+  color: #fff;
+  font-family: $primary-font;
+  font-size: 18px;
+  line-height: 20px;
+  text-transform: capitalize;
+}

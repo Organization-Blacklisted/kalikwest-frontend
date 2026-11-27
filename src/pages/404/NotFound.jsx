@@ -17,7 +17,7 @@ const NotFound = () => {
                 align="center"
                 className={styles.heading}
                  />
-                 <img src={image} className={`${styles.image} img-fluid mt-5 mb-4 `}/>
+                 <img src={image} alt="404" className={`${styles.image} img-fluid mt-5 mb-4 `}/>
                  <Heading as ="h2"
                  text="Error Occurred"
                  align="center"

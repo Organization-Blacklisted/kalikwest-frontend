@@ -13,6 +13,9 @@ font-weight: 400;
 line-height: 30px; 
 .copyrightLink {
     color: $custom-primary-bg;
+    // underlined so the link is not distinguishable by colour alone (accessibility)
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
     }
     .navLink {

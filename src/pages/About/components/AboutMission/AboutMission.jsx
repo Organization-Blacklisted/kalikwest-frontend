@@ -29,7 +29,7 @@ const AboutMission = () => {
             <>
              {mappedData.list.map((item,index) => (
                 <div key={index} className={`${styles.listContainer}  m-60 mt-0`}> 
-                <h4 className={`${styles.subHeading} sub-heading`}> {item.title} </h4>
+                <h3 className={`${styles.subHeading} sub-heading`}> {item.title} </h3>
                 <p className="primary-description"> {item.description} </p>
                 </div>
     ))}

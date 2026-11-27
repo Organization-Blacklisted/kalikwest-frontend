@@ -16,7 +16,7 @@ const ServicesHero = () => {
         />
 
         <div className="vectorContainer position-absolute top-0 end-0">
-            <img src={vectorImage} alt="vector-image" className="img-fluid d-none d-lg-block"  fetchpriority="high"/>
+            <img src={vectorImage} alt="vector-image" className="img-fluid d-none d-lg-block" loading="lazy" decoding="async"/>
         </div>
          </Col>
          </div>

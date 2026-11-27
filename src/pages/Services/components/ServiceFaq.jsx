@@ -1,7 +1,7 @@
 import SectionHeader from "@/components/UI/SectionHeader/SectionHeader";
 import useFaq from "@/hooks/useFaq";
 import FaqSection from "@/components/sections/FaqSection/FaqSection";
-import founderLg from "@/assets/images/logos/founder-lg.png"
+import founderLg from "@/assets/images/logos/founder-lg.webp"
 
 
 

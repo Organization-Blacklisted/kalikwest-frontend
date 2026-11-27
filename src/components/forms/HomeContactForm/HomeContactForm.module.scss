@@ -6,7 +6,7 @@
         border: 1px solid #BEBEBE;
         background-color: transparent;
         padding: clamp(12px, 1.2vw, 20px);
-        color: #868686;
+        color: #737373; // was #868686 (3.6:1); meets WCAG AA 4.5:1
         font-family: $tertiary-font;
         font-size: 18px;
         font-weight: 300;

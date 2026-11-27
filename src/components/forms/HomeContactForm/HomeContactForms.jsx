@@ -1,149 +1,66 @@
-import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
 import Button from "@/components/UI/Button/Button";
 import styles from "./HomeContactForm.module.scss";
 import { submitContactFormHome } from "@/api/contacthome.api";
+import useContactForm, { getFieldError } from "@/hooks/useContactForm";
+import FormField, { HoneypotField } from "@/components/forms/FormField/FormField";
+
+const initialFormState = {
+  full_name: "",
+  phone_number: "",
+  email: "",
+  country: "",
+  message: "",
+};
+
+// Input length limits (generous; just stops runaway pastes)
+const MAX_TEXT = 255;
+const MAX_PHONE = 30;
+const MAX_MESSAGE = 5000;
 
 const HomeContactForms = () => {
-  const initialFormState = {
-    full_name: "",
-    phone_number: "",
-    email: "",
-    country: "",
-    message: ""
-  };
-
-  const [formData, setFormData] = useState(initialFormState);
-  const [errors, setErrors] = useState({});
-  const [successMessage, setSuccessMessage] = useState("");
-
-  const { mutate, isPending, isSuccess } = useMutation({
-    mutationFn: submitContactFormHome,
-    retry: 0
+  const {
+    formData,
+    errors,
+    successMessage,
+    submitError,
+    isPending,
+    handleChange,
+    handleSubmit,
+    honeypot,
+  } = useContactForm({
+    submitFn: submitContactFormHome,
+    initialState: initialFormState,
+    successFallback: "Form submitted successfully",
   });
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-
-    setFormData(prev => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    // Clear field error on change
-    if (errors[name]) {
-      setErrors(prev => {
-        const newErrors = { ...prev };
-        delete newErrors[name];
-        return newErrors;
-      });
-    }
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setErrors({});
-    setSuccessMessage("");
-
-    const payload = { ...formData };
-
-    mutate(payload, {
-      onSuccess: (response) => {
-        setSuccessMessage(
-          response?.data?.success_message || "Form submitted successfully"
-        );
-        setFormData(initialFormState);
-      },
-      onError: (err) => {
-        setErrors(err?.response?.data?.errors || {});
-      }
-    });
-  };
+  const field = (name) => ({
+    name,
+    value: formData[name],
+    onChange: handleChange,
+    error: getFieldError(errors, name),
+    styles,
+  });
 
   return (
     <section className={styles.contactForm}>
       <form onSubmit={handleSubmit}>
         <div className={styles.customFormInputs}>
+          <FormField {...field("full_name")} label="Name" placeholder="Name" maxLength={MAX_TEXT} />
 
-          {/* Full Name */}
-          <div className={styles.inputContainer}>
-            <input
-              type="text"
-              placeholder="Name"
-              name="full_name"
-              value={formData.full_name}
-              onChange={handleChange}
-            />
-            {errors.full_name && (
-              <p className={`${styles.errorText} primary-description mt-2`}>
-                {errors.full_name[0]}
-              </p>
-            )}
-          </div>
+          <FormField {...field("phone_number")} type="tel" label="Phone number" placeholder="Phone Number" maxLength={MAX_PHONE} />
 
-          {/* Phone */}
-          <div className={styles.inputContainer}>
-            <input
-              type="tel"
-              placeholder="Phone Number"
-              name="phone_number"
-              value={formData.phone_number}
-              onChange={handleChange}
-            />
-            {errors.phone_number && (
-              <p className={`${styles.errorText} primary-description mt-2`}>
-                {errors.phone_number[0]}
-              </p>
-            )}
-          </div>
+          <FormField {...field("email")} type="email" label="Email address" placeholder="Email Address" maxLength={MAX_TEXT} />
 
-          {/* Email */}
-          <div className={styles.inputContainer}>
-            <input
-              type="email"
-              placeholder="Email Address"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-            />
-            {errors.email && (
-              <p className={`${styles.errorText} primary-description mt-2`}>
-                {errors.email[0]}
-              </p>
-            )}
-          </div>
+          <FormField {...field("country")} label="Country" placeholder="Country" maxLength={MAX_TEXT} />
 
-          {/* Country */}
-          <div className={styles.inputContainer}>
-            <input
-              type="text"
-              placeholder="Country"
-              name="country"
-              value={formData.country}
-              onChange={handleChange}
-            />
-            {errors.country && (
-              <p className={`${styles.errorText} primary-description mt-2`}>
-                {errors.country[0]}
-              </p>
-            )}
-          </div>
-
-          {/* Message */}
-          <div className={styles.inputContainer}>
-            <textarea
-              placeholder="Message"
-              rows="4"
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-            />
-            {errors.message && (
-              <p className={`${styles.errorText} primary-description mt-2`}>
-                {errors.message[0]}
-              </p>
-            )}
-          </div>
+          <FormField
+            {...field("message")}
+            as="textarea"
+            rows="4"
+            label="Message"
+            placeholder="Message"
+            maxLength={MAX_MESSAGE}
+          />
 
           {/* Submit */}
           <Button
@@ -155,12 +72,21 @@ const HomeContactForms = () => {
             {isPending ? "Submitting..." : "Submit"}
           </Button>
         </div>
+
+        <HoneypotField {...honeypot} />
       </form>
 
       {/* Success message */}
-      {isSuccess && successMessage && (
-        <p className={`${styles.textSuccess} mt-3 text-center`}>
+      {successMessage && (
+        <p role="status" className={`${styles.textSuccess} mt-3 text-center`}>
           {successMessage}
+        </p>
+      )}
+
+      {/* Network / server failure (no field errors) */}
+      {submitError && (
+        <p role="alert" className={`${styles.errorText} primary-description mt-3 text-center`}>
+          {submitError}
         </p>
       )}
     </section>

@@ -23,15 +23,15 @@ const HeroSection = ({headerData}) => {
                />
 
           <div className={`${styles.dualButtons} d-flex gap-4 justify-content-center mt-4 flex-wrap`}>
-            <Button to="/services" variant="primary"> Explore Services </Button>
+            <Button to="/services" variant="primary"> Explore Services  </Button>
             <Button to="/contact-us" variant="outline"> Get A Quote </Button>
           </div>
                <div className={`${styles.leftVectorContainer} position-absolute d-none d-lg-block`}>
-       <img src={vectorLeft} alt="vector"  fetchpriority="high"/>
+       <img src={vectorLeft} alt="vector" loading="lazy" decoding="async"/>
           </div>
             
          <div className={`${styles.rightVectorContainer} position-absolute d-none d-lg-block`}>
-       <img src={vectorRight} alt="vector"  fetchpriority="high"/>
+       <img src={vectorRight} alt="vector" loading="lazy" decoding="async"/>
           </div>
           </div>
 

@@ -1,0 +1,28 @@
+@use "@/styles/breakpoints.scss" as *;
+@use "@/pages/CreativeWork/creativeWork.mixins" as *;
+
+// Page rhythm from the Figma frame: sections 150px apart (scales down with the viewport),
+// hero artwork and partners band 60px apart. The site header/footer come from PageWrapper.
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: $cw-section-gap;
+  padding-top: clamp(40px, 5.5vw, 106px); // Figma: 100px below the header
+}
+
+.heroGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+
+  @include below($tablet) {
+    gap: 40px;
+  }
+}
+
+.state {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+  text-align: center;
+}

@@ -1,5 +1,5 @@
 import SplittingDynamicSection from "@/components/sections/SplittingDynamicSection/SplittingDynamicSection";
-import brands from "@/assets/images/brands/designedBrands.png"
+import brands from "@/assets/images/brands/designedBrands.webp"
 import { FloatingItemsData } from "@/data/floatingCard.data";
 import { floatingStars } from "@/data/floatingCard.data";
 

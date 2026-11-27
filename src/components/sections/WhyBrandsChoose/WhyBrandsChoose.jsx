@@ -21,7 +21,7 @@ const WhyBrandChoose = ({
         <Container>
             <Row className="align-items-center gy-5">
                 <Col xs={12} lg={6}>
-                <img src={image} alt="brandImage" className={`${styles.brandImage} img-fluid object-fit-contain`} style={{aspectRatio:3/4}}/>
+                <img src={image} alt="brandImage" loading="lazy" decoding="async" className={`${styles.brandImage} img-fluid object-fit-contain`} style={{aspectRatio:3/4}}/>
                 </Col>
 
                  <Col xs={12} lg={6}>

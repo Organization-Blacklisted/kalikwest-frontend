@@ -7,6 +7,11 @@
     padding: 50px 38px;
     .FeatureTitle {
         margin-block: 23px;
+        // The title is an <h3> (correct heading order) but keeps the size it had as an <h4>
+        font-size: calc(1.275rem + 0.3vw);
+        @media (min-width: 1200px) {
+            font-size: 1.5rem;
+        }
     }
     .featureIcon {
         width: 50px;

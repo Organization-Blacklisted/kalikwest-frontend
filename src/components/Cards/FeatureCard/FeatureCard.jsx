@@ -10,7 +10,7 @@ const FeatureCard = ({
         <>
         <div className={`${styles.FeatureCard} d-flex flex-column align-items-center`}>
             <img src={image} alt={title} className={`img-fluid object-fit-contain ${styles.featureIcon}`}/>
-            <h4 className={`${styles.FeatureTitle} flex-grow-1 text-center`}> {title} </h4> 
+            <h3 className={`${styles.FeatureTitle} flex-grow-1 text-center`}> {title} </h3>
             <Description text={description} align="center"  className="FeatureDescription mt-auto"> </Description>
         </div>
         </>

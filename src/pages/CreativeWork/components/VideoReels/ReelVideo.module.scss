@@ -1,0 +1,77 @@
+@use "@/styles/variables.scss" as *;
+
+// Figma: 408 x 708 rounded tile with a centred 46px video icon while nothing is playing
+.tile {
+  position: relative;
+  aspect-ratio: 408 / 708;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.soundButton {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(16, 16, 16, 0.55);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+  backdrop-filter: blur(6px);
+
+  &:hover {
+    background: $custom-primary-bg;
+    border-color: $custom-primary-bg;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+// shown on hover and on keyboard focus
+.tile:hover .soundButton,
+.tile:focus-within .soundButton {
+  opacity: 1;
+  transform: none;
+}
+
+// touch screens have no hover: keep the button visible
+@media (hover: none) {
+  .soundButton {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soundButton {
+    transition: none;
+  }
+}

@@ -1,0 +1,50 @@
+@use "@/styles/breakpoints.scss" as *;
+@use "@/pages/CreativeWork/creativeWork.mixins" as *;
+
+.wrap {
+  min-height: 100vh;
+  padding-top: clamp(40px, 5.5vw, 106px);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: end;
+  gap: 60px;
+  margin-bottom: 60px;
+
+  @include below($laptop) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+}
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cards {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(12px, 1.25vw, 24px);
+}
+
+.card {
+  flex: 1 1 0;
+  min-width: 0;
+
+  :global(.react-loading-skeleton),
+  > span {
+    display: block;
+    height: 100%;
+  }
+
+  @include below($tablet) {
+    &:not(:first-child) {
+      display: none;
+    }
+  }
+}

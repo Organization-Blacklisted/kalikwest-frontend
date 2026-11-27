@@ -1,0 +1,39 @@
+// Bootstrap 5.3 – only the parts this project uses.
+//
+// Replaces `import "bootstrap/dist/css/bootstrap.min.css"` (the full ~230 KB build).
+// Everything the site relies on is kept: reboot, typography, images, containers,
+// grid, ALL utilities/helpers (class names such as `text-${align}` are built
+// dynamically, so utilities are not pruned), and the components that
+// react-bootstrap renders for us (Navbar, Nav, Accordion + collapse/fade transitions).
+//
+// NOT included because no `.btn`, `.form-*`, `.card`, `.modal`, `.dropdown`, `.table`,
+// `.alert`, `.badge`, `.carousel`, `.offcanvas`, `.list-group`, `.pagination`,
+// `.progress`, `.toast`, `.tooltip`, `.popover`, `.spinner-*`, `.placeholder` or
+// `.btn-close` classes are used anywhere in src/. If you ever need one, add its
+// partial below (e.g. @import "bootstrap/scss/buttons";).
+
+// 1. Configuration (must come first, in this order)
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// 2. Layout & content
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+
+// 3. Components used through react-bootstrap
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/accordion";
+
+// 4. Helpers + utilities API (generates all utility classes; keep last)
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";

@@ -1,9 +1,7 @@
 import { Container } from "react-bootstrap";
 import Marquee from "react-fast-marquee";
 import styles from "./Marquee.module.scss";
-import {  useState } from "react";
 import Skeleton from "react-loading-skeleton";
-import { useMemo } from "react";
 
 const MarqueeSection = ({
   heading = "",
@@ -13,29 +11,16 @@ const MarqueeSection = ({
   error = null
 }) => {
 
- 
+
 const showSkeletons = loading && !images.length;
-
-  const getRepeats = () => {
-    if (typeof window === "undefined") return 1;
-    if (window.innerWidth < 768) return 2; 
-    return Math.ceil(window.innerWidth / 150);
-  };
-
-  const [minRepeats] = useState(getRepeats);
-
-  const repeatedImages = useMemo(() => {
-    return Array(minRepeats).fill(images).flat();
-  }, [images, minRepeats]);
-
 
   return (
     <section className={`${styles.MarqueeSection} overflow-hidden`}>
       <Container fluid>
         {heading && (
-          <h5 className={`${styles.MarqueeHeading} text-center text-uppercase`}>
+          <h2 className={`${styles.MarqueeHeading} text-center text-uppercase`}>
             {heading}
-          </h5>
+          </h2>
         )}
 
         <div className={`${styles.marqueeWrapper} d-flex overflow-hidden`}>
@@ -59,14 +44,17 @@ const showSkeletons = loading && !images.length;
               Oops! Brands couldn’t load. Please try again later.
             </div>
           ) : (
+            // autoFill lets the marquee repeat the logo list only as many times as the
+            // screen width needs (instead of ~10 manual copies on desktop), keeping the
+            // same scroll speed and a seamless loop.
             <Marquee
               speed={speed}
               gradient={false}
               pauseOnHover={true}
-                autoFill={false}   // 🔥 ADD THIS
+              autoFill
               className={`${styles.marqueeTrack}`}
             >
-              {repeatedImages.map((item, index) => (
+              {images.map((item, index) => (
                 <div
                   className={`${styles.imageItem} d-flex align-items-center justify-content-center`}
                   key={`${item.id}-${index}`}
@@ -75,10 +63,8 @@ const showSkeletons = loading && !images.length;
                     src={item.src}
                     alt={item.alt ?? `image-${item.id}`}
                     className={`${styles.logo}`}
-                      loading="eager"
-                    fetchpriority="high" 
+                    decoding="async"
                     onLoad={(e) => e.currentTarget.classList.add(styles.loaded)}
-                                       
                   />
                 </div>
               ))}

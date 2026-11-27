@@ -1,0 +1,7 @@
+// 1320px content + 2 x 12px container padding = 1344px
+// (doubled selector so this wins over Bootstrap's `.container` regardless of stylesheet order)
+.container.container {
+  @media (min-width: 1400px) {
+    max-width: 1344px;
+  }
+}

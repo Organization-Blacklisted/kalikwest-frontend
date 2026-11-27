@@ -1,0 +1,144 @@
+@use "@/styles/variables.scss" as *;
+@use "@/styles/breakpoints.scss" as *;
+@use "@/pages/CreativeWork/creativeWork.mixins" as *;
+
+.top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(32px, 8.3vw, 160px);
+  margin-bottom: 60px;
+
+  @include below($laptop) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    margin-bottom: 40px;
+  }
+}
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 42px;
+  flex: 0 1 671px;
+  min-width: 0;
+
+  @include below($laptop) {
+    flex: none; // stacked: the 671px basis would otherwise become a height
+  }
+
+  @include below($tablet) {
+    gap: 24px;
+  }
+}
+
+.title {
+  margin: 0;
+  color: $cw-heading;
+  font-family: $primary-font;
+  font-weight: 500;
+  font-size: clamp(36px, 3.75vw, 72px);
+  line-height: 1.2222; // 88 / 72
+  text-transform: capitalize;
+  white-space: pre-line;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 60px;
+  flex: 0 1 488px;
+
+  @include below($laptop) {
+    align-items: flex-start;
+    gap: 28px;
+    flex-basis: auto;
+  }
+}
+
+.description {
+  margin: 0;
+  color: $cw-ink;
+  font-family: $tertiary-font;
+  font-size: 18px;
+  line-height: 24px;
+  text-align: right;
+
+  @include below($laptop) {
+    text-align: left;
+  }
+}
+
+.cards {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(12px, 1.25vw, 24px);
+  margin: 0 0 60px;
+  padding: 0;
+  list-style: none;
+
+  @include swipe-row(72%);
+  @include below($tablet) {
+    align-items: flex-end;
+    margin-bottom: 36px;
+  }
+}
+
+// equal-width columns from tablet up; on phones the swipe-row mixin sizes them
+.card {
+  @media (min-width: $tablet) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+.frame {
+  width: 100%;
+  height: 100%;
+}
+
+.footerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+
+  @include below($tablet) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.footerText {
+  margin: 0;
+  color: $cw-ink;
+  font-family: $primary-font;
+  font-size: 18px;
+  line-height: 20px;
+  text-transform: capitalize;
+}
+
+.exploreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: $custom-primary-bg;
+  font-family: $tertiary-font;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 20px;
+  text-transform: capitalize;
+  text-decoration: none;
+
+  img {
+    display: block;
+  }
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}

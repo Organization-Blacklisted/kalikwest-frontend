@@ -14,7 +14,7 @@ const CreativeCardsSection = () => {
     const snap = useWebsiteContent({ page: "home", sectionId: 6 });
     const giphy = useWebsiteContent({ page: "home", sectionId: 7 });
     const snapchatData = useMemo(() => mapSnapchatCards(snap.data?.[0]), [snap.data])
-    const giphyData = useMemo(() => mapGiphyCards(giphy.data?.[0], [giphy.data]));
+    const giphyData = useMemo(() => mapGiphyCards(giphy.data?.[0]), [giphy.data]);
     const error = snap.error || giphy.error;
     const isInitialLoading = snap.isLoading || giphy.isLoading;
 

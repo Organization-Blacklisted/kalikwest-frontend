@@ -1,0 +1,223 @@
+@use "@/styles/variables.scss" as *;
+@use "@/styles/breakpoints.scss" as *;
+@use "@/pages/CreativeWork/creativeWork.mixins" as *;
+
+// Figma: 714px tall, 150px padding above the content, no padding below
+.section {
+  position: relative;
+  // The glows extend past the section (up onto the video band, as in the design) but must never
+  // create horizontal scroll: clip sideways only. (hidden = fallback for browsers without clip)
+  overflow-x: hidden;
+  overflow-x: clip;
+  padding-top: clamp(60px, 7.8vw, 150px);
+  background: #fcfbff;
+}
+
+.content {
+  position: relative; // above the glows
+}
+
+// ---- background glows: boxes of 681px / 466px whose SVG extends past them (inset -97.8% / -142.92%) ----
+.blobLeft,
+.blobRight {
+  position: absolute;
+  pointer-events: none;
+
+  img {
+    position: absolute;
+    max-width: none;
+  }
+}
+
+.blobLeft {
+  top: calc(50% + 50.5px);
+  left: -139px;
+  width: clamp(300px, 35.5vw, 681px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+
+  img {
+    top: -97.8%;
+    left: -97.8%;
+    width: 295.6%;
+    height: 295.6%;
+  }
+}
+
+.blobRight {
+  top: 28px;
+  right: 37px;
+  width: clamp(200px, 24.3vw, 466px);
+  aspect-ratio: 1;
+
+  img {
+    top: -142.92%;
+    left: -142.92%;
+    width: 385.84%;
+    height: 385.84%;
+  }
+}
+
+// ---- header ----
+.header {
+  @include split-header;
+  margin-bottom: 60px;
+
+  @include below($tablet) {
+    margin-bottom: 36px;
+  }
+}
+
+.title {
+  @include section-title;
+}
+
+.lead {
+  margin: 0;
+  flex: 0 1 459px;
+  color: $cw-ink;
+  font-family: $tertiary-font;
+  font-size: 18px;
+  line-height: 24px;
+
+  @include below($laptop) {
+    flex: none;
+  }
+}
+
+.leadLine {
+  display: block;
+}
+
+// ---- steps: three columns split by hairlines (379px columns, 45px either side of each line) ----
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(40px, 4.74vw, 91px);
+  margin: 0;
+  padding: 45.5px 0 0;
+  list-style: none;
+  border-top: 1px solid #dbdbdb;
+
+  @include below($laptop) {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+    padding-top: 0;
+  }
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+
+  // vertical hairline before the 2nd and 3rd column
+  & + &::before {
+    content: "";
+    position: absolute;
+    top: -44.5px;
+    bottom: 0;
+    left: calc(clamp(40px, 4.74vw, 91px) / -2 - 0.5px);
+    width: 1px;
+    background: #d9d9d9;
+  }
+
+  @include below($laptop) {
+    gap: 28px;
+    padding-block: 36px;
+
+    // stacked: hairlines become horizontal rules between the steps
+    & + &::before {
+      top: 0;
+      right: 0;
+      bottom: auto;
+      left: 0;
+      width: auto;
+      height: 1px;
+    }
+
+    &:first-child {
+      padding-top: 36px;
+    }
+  }
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  color: $cw-ink;
+
+  @include below($laptop) {
+    gap: 16px;
+  }
+}
+
+.stepTitle {
+  margin: 0;
+  font-family: $primary-font;
+  font-size: clamp(24px, 1.56vw, 30px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+  text-transform: capitalize;
+}
+
+.stepDescription {
+  margin: 0;
+  font-family: $tertiary-font;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.18px;
+}
+
+// ---- icon bounce (Figma motion: 2s loop, y: 0 -> -18 -> 0 -> -8 -> 0 -> -3 -> 0) ----
+.icon {
+  display: block;
+  width: 120px;
+  height: 120px;
+  animation: hop 2s infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes hop {
+  0% {
+    transform: translateY(0);
+  }
+  7% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  20% {
+    transform: translateY(-18px);
+    animation-timing-function: ease-in;
+  }
+  31.5% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  40% {
+    transform: translateY(-8px);
+    animation-timing-function: ease-in;
+  }
+  48% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  54% {
+    transform: translateY(-3px);
+    animation-timing-function: ease-in;
+  }
+  61%,
+  100% {
+    transform: translateY(0);
+  }
+}

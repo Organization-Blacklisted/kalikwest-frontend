@@ -1,0 +1,67 @@
+// Shared tokens + helpers for the Creative Work landing page.
+// Colours/sizes come from the Figma frame "Creative Work in Action" (1920 px design).
+@use "@/styles/variables.scss" as *;
+@use "@/styles/breakpoints.scss" as *;
+
+$cw-ink: #101010;
+$cw-heading: #2c313f;
+$cw-lavender: #eeebff;
+$cw-line: #d9d7db;
+$cw-border-soft: rgba(203, 203, 203, 0.6);
+$cw-dark: linear-gradient(172.15deg, #030024 44.392%, #0a1053 102.8%), linear-gradient(90deg, #121314, #121314);
+
+// the same vertical rhythm the rest of the site uses (150px at 1920)
+$cw-section-gap: clamp(50px, 8vw, 150px);
+
+@mixin below($bp) {
+  @media (max-width: #{$bp - 0.02px}) {
+    @content;
+  }
+}
+
+// Section headline used by social graphics / video / process (Figma: Nohemi 50/70)
+@mixin section-title($color: $cw-ink) {
+  margin: 0;
+  color: $color;
+  font-family: $primary-font;
+  font-weight: 400;
+  font-size: clamp(32px, 2.6vw, 50px);
+  line-height: 1.4;
+  text-transform: capitalize;
+  white-space: pre-line;
+}
+
+// Section header: label + headline on the left, intro text on the right
+@mixin split-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+
+  @include below($laptop) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+}
+
+// Cards turn into a horizontal swipe row on phones (same idea as the site's .mobileSlider)
+@mixin swipe-row($card-basis: 78%) {
+  @include below($tablet) {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > * {
+      flex: 0 0 $card-basis;
+      scroll-snap-align: start;
+    }
+  }
+}

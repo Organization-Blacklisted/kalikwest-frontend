@@ -1,0 +1,5 @@
+// 15 + 20 (text) + 15 + 2 (border) = 52px, as in the design
+// (doubled selector so it wins over the base Button regardless of stylesheet order)
+.cta.cta {
+  padding-block: 15px;
+}

@@ -78,6 +78,15 @@ body {
   margin-top: 60px;
 }
 
+.mb-40 {
+  margin-bottom: 40px;
+}
+
+// Used by section-level error messages (same red as the form error text)
+.text-red {
+  color: red;
+}
+
 .brandsHeadService {
     max-width: 600px;
 }

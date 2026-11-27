@@ -1,0 +1,50 @@
+@use "@/styles/variables.scss" as *;
+@use "@/styles/breakpoints.scss" as *;
+@use "@/pages/CreativeWork/creativeWork.mixins" as *;
+
+// Figma: lavender band, 232px tall (40 + 22 + 30 + 100 + 40)
+.band {
+  padding-block: 40px;
+  overflow: hidden;
+  background: $cw-lavender;
+}
+
+.heading {
+  margin: 0 0 30px;
+  padding-inline: 16px;
+  color: #070707;
+  font-family: $primary-font;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: 5px;
+  text-align: center;
+  text-transform: uppercase;
+
+  @include below($tablet) {
+    letter-spacing: 3px;
+    font-size: 14px;
+  }
+}
+
+.logoBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 200px;
+  height: 100px;
+  margin-inline: 15px; // 30px gap between boxes
+  padding-inline: 10px;
+  border: 1px solid $cw-line;
+  border-radius: 14px;
+
+  img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 147px;
+    max-height: 70px;
+    object-fit: contain;
+  }
+}

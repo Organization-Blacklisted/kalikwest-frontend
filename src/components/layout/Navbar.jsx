@@ -3,39 +3,34 @@ import { NavLink } from "react-router-dom";
 import logo from "@/assets/images/logos/logo.svg";
 import logoWhite from "@/assets/icons/logoWhite.svg";
 import styles from "./Navbar.module.scss"
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 const Header = ({variant="default"}) => {
 const isLight = variant === "light";
 const [expanded,setExpanded] = useState(false);
 const [isScrolled, setIsScrolled] = useState(false);
-const [lastScrollY, setLastScrollY] = useState(0);
 const [isHidden, setIsHidden] = useState(false);
+// Last scroll position lives in a ref: it changes on every scroll event and
+// must not trigger re-renders or re-subscribe the listener.
+const lastScrollY = useRef(0);
 
 
 useEffect(() => {
   const handleScroll = () => {
     const currentY = window.scrollY;
-    // background after some scroll
-    if (currentY > 80) {
-      setIsScrolled(true);
-    } else {
-      setIsScrolled(false);
-      setIsHidden(false); // always show at top
-    }
-    // hide on scroll down, show on scroll up
-    if (currentY > lastScrollY && currentY > 120) {
-      setIsHidden(true);
-    } else {
-      setIsHidden(false);
-    }
 
-    setLastScrollY(currentY);
+    // background after some scroll
+    setIsScrolled(currentY > 80);
+
+    // hide on scroll down (past 120px), show on scroll up / at top
+    setIsHidden(currentY > lastScrollY.current && currentY > 120);
+
+    lastScrollY.current = currentY;
   };
 
   window.addEventListener("scroll", handleScroll, { passive: true });
   return () => window.removeEventListener("scroll", handleScroll);
-}, [lastScrollY]);
+}, []);
 
 
   return (
@@ -68,7 +63,7 @@ useEffect(() => {
         />
       )}
     </Navbar.Toggle>
-        <Navbar.Collapse  className={`${styles.navbarCollapse}` }>
+        <Navbar.Collapse id="main-navbar" className={`${styles.navbarCollapse}` }>
           <Nav className={`${styles.customNavbar} ms-auto`}>
 
 

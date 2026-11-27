@@ -27,7 +27,7 @@ const FaqSection = ({
             <Col xs={12} lg={4}>
             <div className={`${styles.faqLeftContainer} d-flex flex-column align-items-center gap-3`}>
                 <img src={image} alt={imageAlt} className="img-fluid" loading="lazy"/>
-                <h4 className="text-center"> {title} </h4>
+                <h3 className="text-center"> {title} </h3>
                 <Button to={buttonLink}> {buttonText} </Button>
                 <span className={`text-center text-white ${styles.emailText}`}> {description} <a href={`mailto:${linkText}`} className="text-decoration-none"> {linkText} </a>  </span>
             </div>           

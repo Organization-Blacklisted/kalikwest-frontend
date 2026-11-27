@@ -25,7 +25,7 @@ const LocationSection = ({
                     </Col>
                       <Col xs={12} lg={6}>
                        <div className={`mapImagContainer`}>
-                        <img src={map} alt="map" className={`image-fluid w-100 object-fit-cover`} style={{aspectRatio: 16/9}}/>
+                        <img src={map} alt="map" loading="lazy" decoding="async" className={`image-fluid w-100 object-fit-cover`} style={{aspectRatio: 16/9}}/>
                        </div>
                     </Col>
                 </Row>
