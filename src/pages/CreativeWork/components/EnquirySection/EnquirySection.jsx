@@ -69,7 +69,10 @@ const EnquirySection = ({ section }) => {
                   width="126"
                   height="126"
                   className={styles.founder}
-                  loading="lazy"
+                  // tiny (~27 KB) and far down the page: fetch it early but at low priority,
+                  // so the ring is never an empty circle when the visitor scrolls here
+                  loading="eager"
+                  fetchpriority="low"
                   decoding="async"
                 />
               </span>
